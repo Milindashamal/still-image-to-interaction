@@ -81,11 +81,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
+      { title: "Photosynthesis — Grade 7 Science" },
+      { name: "description", content: "Interactive Grade 7 Science lesson and 20-question quiz on Photosynthesis (Sri Lanka NIE curriculum)." },
       { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { property: "og:title", content: "Photosynthesis — Grade 7 Science" },
+      { property: "og:description", content: "Interactive lesson and quiz on Photosynthesis." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@Lovable" },
@@ -95,6 +95,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
     ],
   }),
@@ -124,7 +127,17 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <div className="flex min-h-screen flex-col font-sans">
+        <div className="flex-1">
+          <Outlet />
+        </div>
+        <footer className="border-t border-border bg-card">
+          <div className="mx-auto flex max-w-6xl items-center justify-center gap-2 px-4 py-5 text-sm text-muted-foreground">
+            <span className="h-2 w-2 rounded-full bg-secondary" />
+            <span className="font-medium text-primary">Prabodya perera</span>
+          </div>
+        </footer>
+      </div>
     </QueryClientProvider>
   );
 }
